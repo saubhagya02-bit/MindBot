@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   PanelLeftOpen,
   PanelLeftClose,
+  Menu,
   Plus,
   AlertCircle,
   X,
@@ -11,6 +12,7 @@ import {
 import { useChat } from "../context/ChatContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useAttachments } from "../hooks/useAttachments.js";
+import { useBreakpoint } from "../hooks/useBreakpoint.js";
 import MessageList from "./MessageList.jsx";
 import ChatInput from "./ChatInput.jsx";
 import WelcomeScreen from "./WelcomeScreen.jsx";
@@ -33,6 +35,7 @@ export default function ChatArea() {
   } = useChat();
   const { user, setShowAccountSettings, openAuthPrompt } = useAuth();
   const attachments = useAttachments();
+  const mode = useBreakpoint();
   const bottomRef = useRef(null);
 
   // Drag & drop anywhere on the chat area
@@ -108,12 +111,13 @@ export default function ChatArea() {
 
       {/* Topbar */}
       <header
-        className="flex items-center justify-between px-4 py-3 border-b flex-shrink-0"
+        className="flex items-center justify-between px-3 sm:px-4 py-3 border-b flex-shrink-0"
         style={{ background: "var(--bg-950)", borderColor: "var(--border)" }}
       >
         <div className="flex items-center gap-3">
           <button
             onClick={() => setSidebarOpen((v) => !v)}
+            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
             className="p-1.5 rounded-lg transition-all"
             style={{ color: "var(--text-muted)" }}
             onMouseEnter={(e) => {
@@ -125,14 +129,16 @@ export default function ChatArea() {
               e.currentTarget.style.color = "var(--text-muted)";
             }}
           >
-            {sidebarOpen ? (
+            {mode === "mobile" ? (
+              <Menu size={20} />
+            ) : sidebarOpen ? (
               <PanelLeftClose size={18} />
             ) : (
               <PanelLeftOpen size={18} />
             )}
           </button>
           <span
-            className="text-sm font-medium truncate max-w-xs"
+            className="text-sm font-medium truncate max-w-[42vw] sm:max-w-xs"
             style={{ color: "var(--text-muted)" }}
           >
             {activeSession?.title || "MindBot Chat"}
@@ -156,7 +162,8 @@ export default function ChatArea() {
               e.currentTarget.style.color = "var(--text-muted)";
             }}
           >
-            <Plus size={14} /> New chat
+            <Plus size={14} />
+            <span className="hidden sm:inline">New chat</span>
           </button>
 
           {user ? (
@@ -230,7 +237,7 @@ export default function ChatArea() {
       </div>
 
       {/* Input */}
-      <div className="flex-shrink-0 px-4 pb-5 pt-3">
+      <div className="flex-shrink-0 px-3 sm:px-4 pb-4 sm:pb-5 pt-2 sm:pt-3">
         <ChatInput attachments={attachments} />
       </div>
     </div>
