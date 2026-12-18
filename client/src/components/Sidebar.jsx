@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useChat } from "../context/ChatContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import MindBotLogo from "./MindBotLogo.jsx";
 
 function groupSessionsByDate(sessions) {
   const today = new Date();
@@ -132,9 +133,7 @@ export default function Sidebar() {
         className="flex items-center gap-2.5 px-4 py-4 border-b"
         style={{ borderColor: "var(--border)" }}
       >
-        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-gem-400 to-accent-purple flex items-center justify-center flex-shrink-0">
-          <Sparkles size={14} className="text-white" />
-        </div>
+        <MindBotLogo variant="head" size={34} className="flex-shrink-0" />
         <span className="font-display font-bold text-[15px] tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-teal-400">
           MindBot Chat
         </span>

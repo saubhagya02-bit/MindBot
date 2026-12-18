@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Sparkles, Eye, EyeOff, Loader2, X, MessageSquare } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
+import MindBotLogo from "./MindBotLogo.jsx";
 
 const EMPTY_FORM = { name: "", email: "", password: "" };
 
@@ -57,7 +58,6 @@ export default function AuthPrompt() {
             : "Registration failed. Please try again.",
         );
       }
-      
     } catch (err) {
       console.error("Authentication error:", err);
       setError("Something went wrong. Please try again.");
@@ -87,9 +87,7 @@ export default function AuthPrompt() {
           >
             <X size={18} />
           </button>
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gem-400 via-accent-purple to-accent-teal flex items-center justify-center mx-auto mb-3">
-            <Sparkles size={22} className="text-white" />
-          </div>
+          <MindBotLogo size={88} className="mx-auto mb-1" />
           <h2 className="text-lg font-display font-bold text-white">
             {mode === "login" ? "Welcome back" : "Enjoying MindBot?"}
           </h2>

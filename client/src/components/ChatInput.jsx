@@ -233,28 +233,7 @@ export default function ChatInput({ attachments }) {
           ) : isUploading ? (
             <span>Uploading files…</span>
           ) : (
-            <>
-              <kbd
-                className="px-1 py-0.5 rounded text-[10px] border"
-                style={{
-                  background: "var(--bg-700)",
-                  borderColor: "var(--border2)",
-                }}
-              >
-                Enter
-              </kbd>{" "}
-              to send ·{" "}
-              <kbd
-                className="px-1 py-0.5 rounded text-[10px] border"
-                style={{
-                  background: "var(--bg-700)",
-                  borderColor: "var(--border2)",
-                }}
-              >
-                Shift+Enter
-              </kbd>{" "}
-              new line
-            </>
+            <></>
           )}
         </span>
         {text.length > 100 && (

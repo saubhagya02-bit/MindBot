@@ -7,6 +7,7 @@ import {
   Calculator,
 } from "lucide-react";
 import { useChat } from "../context/ChatContext.jsx";
+import MindBotLogo from "./MindBotLogo.jsx";
 
 const suggestions = [
   {
@@ -50,10 +51,8 @@ export default function WelcomeScreen() {
   return (
     <div className="flex flex-col items-center justify-center min-h-full py-16 px-6 text-center">
       {/* Logo */}
-      <div className="relative mb-5">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gem-400 via-accent-purple to-accent-teal flex items-center justify-center shadow-2xl">
-          <Sparkles size={28} className="text-white" />
-        </div>
+      <div className="mb-3">
+        <MindBotLogo size={132} />
       </div>
 
       {/* Title — uses solid CSS var color so it's always visible */}
@@ -76,8 +75,7 @@ export default function WelcomeScreen() {
         className="text-sm max-w-xs leading-relaxed mb-10"
         style={{ color: "var(--text-muted)" }}
       >
-        Powered by Google AI. Ask me anything — code, writing, analysis and
-        more. Attach a PDF, DOCX or TXT file with the paperclip to ask about it.
+        Powered by Google AI. Ask me anything...
       </p>
 
       {/* Suggestions */}
