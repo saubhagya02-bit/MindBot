@@ -115,28 +115,33 @@ export default function ChatArea() {
         style={{ background: "var(--bg-950)", borderColor: "var(--border)" }}
       >
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => setSidebarOpen((v) => !v)}
-            aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
-            className="p-1.5 rounded-lg transition-all"
-            style={{ color: "var(--text-muted)" }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "var(--bg-800)";
-              e.currentTarget.style.color = "var(--text)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.color = "var(--text-muted)";
-            }}
-          >
-            {mode === "mobile" ? (
-              <Menu size={20} />
-            ) : sidebarOpen ? (
-              <PanelLeftClose size={18} />
-            ) : (
-              <PanelLeftOpen size={18} />
-            )}
-          </button>
+          {/* Hidden while the icon rail is showing: the rail's logo button
+              already opens the sidebar. Shown on phones (hamburger) and
+              while the sidebar is open (to collapse it). */}
+          {(mode === "mobile" || sidebarOpen) && (
+            <button
+              onClick={() => setSidebarOpen((v) => !v)}
+              aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+              className="p-1.5 rounded-lg transition-all"
+              style={{ color: "var(--text-muted)" }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "var(--bg-800)";
+                e.currentTarget.style.color = "var(--text)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "var(--text-muted)";
+              }}
+            >
+              {mode === "mobile" ? (
+                <Menu size={20} />
+              ) : sidebarOpen ? (
+                <PanelLeftClose size={18} />
+              ) : (
+                <PanelLeftOpen size={18} />
+              )}
+            </button>
+          )}
           <span
             className="text-sm font-medium truncate max-w-[42vw] sm:max-w-xs"
             style={{ color: "var(--text-muted)" }}
